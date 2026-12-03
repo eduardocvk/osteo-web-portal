@@ -1,20 +1,17 @@
-
 import { useState, useEffect } from 'react';
+import { BUSINESS_INFO } from '@/data/servicesData';
 
 const WhatsAppButton = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -22,21 +19,23 @@ const WhatsAppButton = () => {
 
   return (
     <a
-      href="https://wa.me/34676435634"
+      href={BUSINESS_INFO.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 rounded-full shadow-medium transition-all duration-300 ease-smooth ${
+      className={`fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-medium transition-all duration-300 ease-smooth ${
         isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'
       }`}
-      aria-label="Contactar por WhatsApp"
+      aria-label="Contactar con Eduardo Callejo por WhatsApp"
     >
-      <div className="absolute w-full h-full rounded-full animate-pulse-soft opacity-30"></div>
-      <img 
-        src="lovable-uploads/7d88020a-241f-4d9f-8935-fced3d1adfdc.png" 
-        alt="WhatsApp" 
-        className="w-16 h-16" 
+      <img
+        src="/lovable-uploads/whatsapp.webp"
+        alt="WhatsApp Eduardo Callejo Osteopatía"
+        width={64}
+        height={64}
+        loading="lazy"
+        decoding="async"
+        className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
       />
-      <span className="absolute top-0 right-0 flex items-center justify-center w-5 h-5 bg-osteo-dark-blue text-white text-xs font-bold rounded-full transform translate-x-1 -translate-y-1"></span>
     </a>
   );
 };

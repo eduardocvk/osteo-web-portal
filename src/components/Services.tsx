@@ -1,81 +1,30 @@
-import { useEffect, useRef } from 'react';
-import { AspectRatio } from './ui/aspect-ratio';
+import { Link } from 'react-router-dom';
+import { Activity, ArrowRight, Brain, HeartHandshake, Home } from 'lucide-react';
+import { SERVICES_DATA } from '@/data/servicesData';
 
-const services = [
-  {
-    id: 1,
-    title: "Osteopatía Estructural",
-    description: "Tratamiento sin dolor de problemas musculoesqueléticos, incluyendo dolor de espalda, cervicales, articulaciones y músculo. Técnicas suaves y efectivas para aliviar el malestar.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-osteo-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-      </svg>
-    ),
-    // Corregida la ruta con barra inicial
-    image: "/lovable-uploads/e8d90d0d-0c36-4f16-b9a6-fa242dd1d265.png"
-  },
-  {
-    id: 2,
-    title: "Osteopatía Visceral",
-    description: "Mejora de la función de órganos internos sin provocar dolor, tratamiento de problemas digestivos, respiratorios y dolores musculoesqueléticos referidos. Técnicas gentiles y respetuosas con el cuerpo.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-osteo-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-      </svg>
-    ),
-    // Corregida la ruta con barra inicial
-    image: "/lovable-uploads/3391c8b8-a09f-4040-a1bf-519bac951bea.png"
-  },
-  {
-    id: 3,
-    title: "Osteopatía Craneal",
-    description: "Tratamiento suave y sin dolor de cefaleas, migrañas, problemas de ATM, vértigos y otros trastornos relacionados con el sistema nervioso. Abordaje no invasivo y muy confortable.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-osteo-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-      </svg>
-    ),
-    // Corregida la ruta con barra inicial
-    image: "/lovable-uploads/fa0717ae-2822-4252-b24b-4abcb9e80ccf.png"
-  }
-];
+const iconBySlug: Record<string, JSX.Element> = {
+  'osteopatia-estructural-madrid': (
+    <Activity className="h-7 w-7 text-osteo-green" aria-hidden="true" />
+  ),
+  'osteopatia-visceral-madrid': (
+    <HeartHandshake className="h-7 w-7 text-osteo-green" aria-hidden="true" />
+  ),
+  'osteopatia-craneal-atm-madrid': (
+    <Brain className="h-7 w-7 text-osteo-green" aria-hidden="true" />
+  ),
+  'osteopatia-a-domicilio-madrid': (
+    <Home className="h-7 w-7 text-osteo-green" aria-hidden="true" />
+  ),
+};
 
 const Services = () => {
-  const elementsRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    });
-
-    elementsRef.current.forEach(el => {
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      elementsRef.current.forEach(el => {
-        if (el) observer.unobserve(el);
-      });
-    };
-  }, []);
-
-  // Añadimos la función de scroll suave que usamos en el resto
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
       const offsetPosition = element.offsetTop - 80;
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }
   };
@@ -83,65 +32,86 @@ const Services = () => {
   return (
     <section id="services" className="section bg-osteo-light-gray">
       <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <div
-            ref={el => elementsRef.current[0] = el}
-            className="animate-on-scroll"
-          >
-            <span className="section-subtitle">Servicios</span>
-            <h2 className="section-title">Cómo Puedo Ayudarte</h2>
-            <div className="w-16 h-1 bg-osteo-green mx-auto mt-4 mb-6"></div>
-            <p className="max-w-2xl mx-auto text-gray-700">
-              Ofrezco una variedad de servicios terapéuticos centrados en el alivio del dolor y la mejora de la funcionalidad, 
-              siempre desde un enfoque personalizado.
-            </p>
-          </div>
+        <div className="text-center mb-14">
+          <span className="section-subtitle block">Especialidades y Tarifas</span>
+          <h2 className="section-title">Cómo puedo ayudarte</h2>
+          <div className="w-16 h-1 bg-osteo-green mx-auto mt-4 mb-6"></div>
+          <p className="max-w-2xl mx-auto text-gray-700">
+            Abordo tu caso de forma global en sesiones individuales de 60 a 75 minutos, tanto en mi consulta de Puerta del Ángel (40€) como a domicilio en Madrid capital (45€).
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={service.id}
-              ref={el => elementsRef.current[index + 1] = el}
-              className="card card-hover animate-on-scroll bg-white overflow-hidden rounded-lg shadow-md"
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {SERVICES_DATA.map((service) => (
+            <article
+              key={service.slug}
+              className="group bg-white rounded-2xl shadow-soft hover:shadow-medium transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col"
             >
-              <div className="w-full h-48 overflow-hidden">
-                <AspectRatio ratio={16/9} className="w-full">
-                  <img 
-                    src={service.image} 
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                  />
-                </AspectRatio>
+              <Link to={service.path} className="block relative h-56 overflow-hidden bg-gray-100">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={service.imageWidth}
+                  height={service.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-osteo-dark-blue text-xs font-bold px-3.5 py-1.5 rounded-full shadow-soft">
+                  {service.priceLabel}
+                </span>
+              </Link>
+
+              <div className="p-7 flex flex-col flex-grow">
+                <div className="w-12 h-12 rounded-xl bg-osteo-light-blue flex items-center justify-center mb-4">
+                  {iconBySlug[service.slug]}
+                </div>
+
+                <h3 className="text-2xl font-serif font-semibold text-osteo-dark-green mb-3">
+                  <Link
+                    to={service.path}
+                    className="hover:text-osteo-green transition-colors"
+                  >
+                    {service.cardTitle}
+                  </Link>
+                </h3>
+
+                <p className="text-gray-600 mb-6 flex-grow leading-relaxed">
+                  {service.cardDescription}
+                </p>
+
+                <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
+                  <span className="text-xs font-medium text-gray-500">
+                    Sesión completa 60–75 min
+                  </span>
+                  <Link
+                    to={service.path}
+                    className="inline-flex items-center gap-1.5 font-semibold text-osteo-dark-green group-hover:text-osteo-green group-hover:translate-x-1 transition-all text-sm"
+                  >
+                    <span>Ver detalles</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-              <div className="p-6">
-                <div className="mb-4">{service.icon}</div>
-                <h3 className="text-xl font-semibold text-osteo-dark-green mb-3">{service.title}</h3>
-                <p className="text-gray-600">{service.description}</p>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
-        
-        <div 
-          ref={el => elementsRef.current[4] = el}
-          className="mt-16 text-center animate-on-scroll"
-        >
-          <div className="inline-block p-8 rounded-2xl bg-white shadow-soft">
-            <h3 className="text-2xl font-semibold text-osteo-dark-green mb-4">¿No estás seguro de qué tratamiento necesitas?</h3>
+
+        <div className="mt-14 text-center">
+          <div className="inline-block p-8 rounded-2xl bg-white shadow-soft max-w-2xl">
+            <h3 className="text-2xl font-serif font-semibold text-osteo-dark-green mb-3">
+              ¿No sabes qué enfoque encaja mejor con tu molestia?
+            </h3>
             <p className="text-gray-700 mb-6">
-              Contacta conmigo para una consulta inicial donde evaluaré tu caso y te recomendaré el enfoque más adecuado para ti.
+              No necesitas elegir una técnica por adelantado: en la primera visita valoramos todo tu caso e integramos estructural, visceral y craneal según lo que tu cuerpo necesite.
             </p>
-            {/* Convertido el enlace en un botón con scroll */}
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              className="btn btn-primary px-8 py-3 rounded-full inline-flex items-center"
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact')}
+              className="btn btn-primary px-8 py-3.5 rounded-full inline-flex items-center gap-2 font-semibold"
             >
-              <span>Contactar</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
+              <span>Escríbeme y te oriento</span>
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -1,57 +1,120 @@
+import { Link } from 'react-router-dom';
+import { Clock, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { BUSINESS_INFO, SERVICES_DATA } from '@/data/servicesData';
 
 const Footer = () => {
   return (
-    <footer className="bg-osteo-green text-white pt-16 pb-8">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          <div className="md:col-span-2">
-            <div className="mb-6">
-              <img 
-                src="/lovable-uploads/eduardo-callejo-logo.png" 
-                alt="Eduardo Callejo Osteopatía Logo" 
-                className="h-24"
+    <footer className="bg-osteo-dark-green text-white pt-16 pb-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <Link to="/" className="inline-flex items-center gap-3 mb-5">
+              <img
+                src="/images/eduardo-callejo-logo.webp"
+                alt="Eduardo Callejo Osteopatía en Madrid"
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                className="h-16 w-16 object-contain"
               />
-            </div>
-            <p className="text-white/90 mb-6 max-w-md">
-              Osteópata especializado en el tratamiento integral de pacientes, 
-              enfocado en encontrar y tratar la causa de tu dolor para mejorar tu calidad de vida.
+              <div>
+                <span className="font-serif text-xl font-semibold block">
+                  Eduardo Callejo
+                </span>
+                <span className="text-sm text-white/80">
+                  Osteopatía en Madrid · Puerta del Ángel y a Domicilio
+                </span>
+              </div>
+            </Link>
+            <p className="text-white/85 mb-6 max-w-md text-sm sm:text-base leading-relaxed">
+              Atención osteopática individualizada en sesiones de 60 a 75 minutos enfocadas en valorar el origen funcional de tu dolor. Consulta en Puerta del Ángel (40€) y osteopatía a domicilio en Madrid capital (45€).
             </p>
+            <a
+              href={BUSINESS_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-osteo-yellow transition-colors"
+            >
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+              <span>{BUSINESS_INFO.instagramHandle}</span>
+            </a>
           </div>
 
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Contacto</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-osteo-light-green mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span className="text-white/80">eduardocvk@gmail.com</span>
+          <div className="lg:col-span-3">
+            <h3 className="text-lg font-serif font-semibold mb-4 text-white">
+              Especialidades
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  to="/"
+                  className="text-white/85 hover:text-osteo-yellow transition-colors"
+                >
+                  Inicio — Osteópata en Madrid
+                </Link>
               </li>
-              <li className="flex items-start">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-osteo-light-green mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                <span className="text-white/80">+34 676 435 634</span>
+              {SERVICES_DATA.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={service.path}
+                    className="text-white/85 hover:text-osteo-yellow transition-colors"
+                  >
+                    {service.navLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-4">
+            <h3 className="text-lg font-serif font-semibold mb-4 text-white">
+              Consulta y Contacto
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="h-5 w-5 text-osteo-light-green mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <span className="text-white/85">
+                  Plaza de Santa Cristina 4, 28011, Madrid
+                  <span className="block text-xs text-white/70 mt-0.5">
+                    Puerta del Ángel · Metro Puerta del Ángel (L6) · Madrid Río
+                  </span>
+                </span>
               </li>
-              <li className="flex items-start">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-osteo-light-green mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span className="text-white/80">Plaza de Santa Cristina 4, 28011, Madrid</span>
+              <li className="flex items-start gap-2.5">
+                <Clock className="h-5 w-5 text-osteo-light-green mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <span className="text-white/85">
+                  Lunes a viernes: 16:00 a 20:30
+                  <span className="block text-xs text-white/70 mt-0.5">
+                    Efectivo o Bizum · 40€ consulta / 45€ domicilio
+                  </span>
+                </span>
               </li>
-              <li className="flex items-start">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-osteo-light-green mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span className="text-white/80">Lun-Vie: 16:00-20:30</span>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-5 w-5 text-osteo-light-green flex-shrink-0" aria-hidden="true" />
+                <a
+                  href={BUSINESS_INFO.phoneHref}
+                  className="text-white/85 hover:text-osteo-yellow transition-colors"
+                >
+                  {BUSINESS_INFO.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-5 w-5 text-osteo-light-green flex-shrink-0" aria-hidden="true" />
+                <a
+                  href={`mailto:${BUSINESS_INFO.email}`}
+                  className="text-white/85 hover:text-osteo-yellow transition-colors"
+                >
+                  {BUSINESS_INFO.email}
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-12 pt-8 text-center text-white/60 text-sm">
-          <p>© 2026 Eduardo Callejo Osteopatía. Todos los derechos reservados.</p>
+        <div className="border-t border-white/15 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-white/65 text-xs sm:text-sm">
+          <p>© {new Date().getFullYear()} Eduardo Callejo Osteopatía. Todos los derechos reservados.</p>
+          <p>Plaza de Santa Cristina 4, 28011 Madrid · Puerta del Ángel</p>
         </div>
       </div>
     </footer>
@@ -59,4 +122,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

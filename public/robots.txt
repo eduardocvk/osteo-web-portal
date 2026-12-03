@@ -1,0 +1,36 @@
+# robots.txt — https://osteopatiamadrid.com
+# Eduardo Callejo — Osteopatía en Madrid
+
+User-agent: *
+Allow: /
+Disallow: /reserva/admin.html
+Disallow: /contabilidad/
+
+# Buscadores y asistentes de IA permitidos explícitamente
+User-agent: GPTBot
+Allow: /
+Disallow: /reserva/admin.html
+Disallow: /contabilidad/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /reserva/admin.html
+Disallow: /contabilidad/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /reserva/admin.html
+Disallow: /contabilidad/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /reserva/admin.html
+Disallow: /contabilidad/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /reserva/admin.html
+Disallow: /contabilidad/
+
+Sitemap: https://osteopatiamadrid.com/sitemap.xml
+

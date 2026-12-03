@@ -1,103 +1,121 @@
-import { useEffect, useRef } from 'react';
+import { Clock, Home, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const heroElement = heroRef.current;
-    
-    const handleScroll = () => {
-      if (!heroElement) return;
-      const scrollPosition = window.scrollY;
-      const parallaxValue = scrollPosition * 0.4;
-      
-      // Apply parallax effect to background
-      heroElement.style.backgroundPositionY = `calc(50% + ${parallaxValue}px)`;
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  // Esta es la única función que necesitas. Sirve para todas las secciones.
   const scrollToSection = (sectionId: string) => {
+    if (sectionId === 'booking') {
+      window.dispatchEvent(new Event('osteo:load-booking'));
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       const offsetPosition = element.offsetTop - 80;
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }
   };
 
   return (
-    <div 
-      ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center clip-path-wave pt-20 pb-32 px-6 bg-cover bg-center"
-      style={{ 
-        // Corregida la ruta de la imagen con la barra inicial '/'
-        backgroundImage: 'linear-gradient(rgba(42, 122, 130, 0.75), rgba(59, 169, 181, 0.65)), url("/lovable-uploads/d4003df2-a531-443f-b89b-cf2e90f85a11.png")',
-        backgroundAttachment: 'fixed'
-      }}
+    <section
+      id="inicio"
+      className="relative min-h-[88vh] md:min-h-screen flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden bg-osteo-dark-green"
     >
-      <div className="container max-w-5xl mx-auto text-center z-10">
-        <div 
-          className="animate-fade-in"
-          style={{ animationDelay: '0.2s' }}
-        >
-          <span className="inline-block py-1 px-4 rounded-full bg-osteo-blue/20 text-white text-sm font-medium tracking-wider mb-6">
-            OSTEOPATÍA · BIENESTAR
-          </span>
-        </div>
-        
-        <h1 
-          className="text-white font-serif font-bold mb-6 animate-fade-in"
-          style={{ animationDelay: '0.4s' }}
-        >
-          Recupera tu <span className="text-osteo-yellow">calidad de vida</span> con osteopatía especializada
+      {/* Imagen LCP prioritaria sin background-attachment fixed ni retrasos de animación */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/osteopatia-madrid-hero.webp"
+          srcSet="/images/osteopatia-madrid-hero-mobile.webp 720w, /images/osteopatia-madrid-hero.webp 1067w"
+          sizes="100vw"
+          width={1067}
+          height={1600}
+          alt="Sesión de osteopatía en Madrid con Eduardo Callejo"
+          {...({ fetchpriority: 'high' } as Record<string, string>)}
+          decoding="sync"
+          className="h-full w-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-osteo-dark-green/80 via-osteo-dark-green/75 to-osteo-green/80"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className="container max-w-5xl mx-auto text-center relative z-10">
+        <span className="inline-block py-1.5 px-4 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold tracking-wider mb-6 border border-white/20">
+          EDUARDO CALLEJO · PUERTA DEL ÁNGEL Y A DOMICILIO
+        </span>
+
+        <h1 className="text-white font-serif font-bold mb-6 text-4xl sm:text-5xl md:text-6xl leading-tight">
+          Osteópata en Madrid para tratar el{' '}
+          <span className="text-osteo-yellow">origen de tu dolor</span>
         </h1>
-        
-        <p 
-          className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in"
-          style={{ animationDelay: '0.6s' }}
-        >
-          Te ayudo a tratar el origen de tu dolor para que puedas recuperar tu bienestar y vivir sin limitaciones.
+
+        <p className="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-9 leading-relaxed">
+          Valoración global y tratamiento manual personalizado de osteopatía estructural, visceral y craneal para recuperar movilidad, aliviar sobrecargas y volver a sentirte bien en tu día a día.
         </p>
-        
-        <div 
-          className="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in"
-          style={{ animationDelay: '0.8s' }}
-        >
-          <button 
+
+        <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
+          <button
+            type="button"
             onClick={() => scrollToSection('booking')}
-            className="btn bg-white hover:bg-white/90 text-osteo-dark-green font-medium px-8 py-3 rounded-full text-base transition-all duration-300"
+            className="btn bg-white hover:bg-osteo-yellow hover:text-osteo-dark-blue text-osteo-dark-green font-semibold px-8 py-3.5 rounded-full text-base shadow-medium transition-all duration-300"
           >
-            Reserva Consulta
+            Reserva Consulta Online
           </button>
-          <button 
-            onClick={() => scrollToSection('services')} 
-            className="btn bg-transparent hover:bg-white/20 text-white border border-white/70 px-8 py-3 rounded-full text-base font-medium transition-all duration-300"
+          <button
+            type="button"
+            onClick={() => scrollToSection('services')}
+            className="btn bg-transparent hover:bg-white/20 text-white border border-white/80 px-8 py-3.5 rounded-full text-base font-medium transition-all duration-300"
           >
-            Conoce mis servicios
+            Ver especialidades y tarifas
           </button>
+        </div>
+
+        {/* Franja de confianza con datos NAP y precios transparentes */}
+        <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 bg-black/25 backdrop-blur-sm border border-white/20 rounded-2xl p-4 text-white text-sm">
+          <div className="flex items-center justify-center gap-2 py-1">
+            <MapPin className="h-4 w-4 text-osteo-yellow flex-shrink-0" aria-hidden="true" />
+            <span>
+              Consulta en <strong>Puerta del Ángel · 40€</strong>
+            </span>
+          </div>
+          <Link
+            to="/osteopatia-a-domicilio-madrid/"
+            className="flex items-center justify-center gap-2 py-1 hover:text-osteo-yellow transition-colors"
+          >
+            <Home className="h-4 w-4 text-osteo-yellow flex-shrink-0" aria-hidden="true" />
+            <span>
+              <strong>A domicilio en Madrid · 45€</strong>
+            </span>
+          </Link>
+          <div className="flex items-center justify-center gap-2 py-1">
+            <Clock className="h-4 w-4 text-osteo-yellow flex-shrink-0" aria-hidden="true" />
+            <span>
+              Sesión completa <strong>60–75 min</strong>
+            </span>
+          </div>
         </div>
       </div>
-      
-      <div className="absolute bottom-0 left-0 right-0 flex justify-center">
-        <button 
-          onClick={() => scrollToSection('about')} 
-          className="animate-bounce inline-block mb-4 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 cursor-pointer"
+
+      <div className="absolute bottom-4 left-0 right-0 hidden sm:flex justify-center z-10">
+        <button
+          type="button"
+          onClick={() => scrollToSection('about')}
+          aria-label="Bajar a la sección Sobre mí"
+          className="p-2 rounded-full bg-white/15 hover:bg-white/25 transition-colors cursor-pointer"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </button>
       </div>
-    </div>
+    </section>
   );
 };
 

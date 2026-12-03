@@ -1,13 +1,14 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
 	darkMode: ["class"],
 	content: [
-		"./pages/**/*.{ts,tsx}",
-		"./components/**/*.{ts,tsx}",
-		"./app/**/*.{ts,tsx}",
-		"./src/**/*.{ts,tsx}",
+		"./index.html",
+		"./src/*.{ts,tsx}",
+		"./src/components/*.{ts,tsx}",
+		"./src/pages/**/*.{ts,tsx}",
+		"./src/data/**/*.{ts,tsx}",
+		"./src/lib/**/*.{ts,tsx}",
 	],
 	prefix: "",
 	theme: {
@@ -64,10 +65,14 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				osteo: {
-					'green': '#3BA9B5', // Teal blue from new logo (primary)
-					'light-green': '#7FCB9D', // Soft green accent from logo
-					'medium-green': '#5BBFB0', // Mid teal-green for hover
-					'dark-green': '#2A7A82', // Deep teal for text
+					'green': '#3BA9B5',
+					'light-green': '#7FCB9D',
+					'medium-green': '#5BBFB0',
+					'dark-green': '#2A7A82',
+					'blue': '#3BA9B5',
+					'dark-blue': '#1F5F66',
+					'light-blue': '#E6F5F6',
+					'yellow': '#F6D365',
 					'background': '#F8F9FA',
 					'text': '#333333',
 					'light-gray': '#F3F4F6'
@@ -123,8 +128,8 @@ export default {
 				'slide-out-left': 'slide-out-left 0.5s ease-out forwards',
 			},
 			fontFamily: {
-				'sans': ['Inter', 'sans-serif'],
-				'serif': ['Playfair Display', 'serif'],
+				'sans': ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+				'serif': ['Playfair Display', 'Georgia', 'serif'],
 			},
 			boxShadow: {
 				'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
